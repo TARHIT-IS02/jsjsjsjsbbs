@@ -367,10 +367,10 @@ internal object ShapeAndVectorRenderer {
                 rp.shader = null
             }
             if (layer.stroke.enabled && layer.stroke.width > 0f) {
-                applyStrokeConfig(sc.strokePaint, layer.stroke, -hw, -hh, layer.width, layer.height, alphaFactor)
-                canvas.drawPath(path, sc.strokePaint)
-                sc.strokePaint.shader = null
-                sc.strokePaint.maskFilter = null
+                applyStrokeConfig(sc.auxPaint, layer.stroke, -hw, -hh, layer.width, layer.height, alphaFactor)
+                canvas.drawPath(path, sc.auxPaint)
+                sc.auxPaint.shader = null
+                sc.auxPaint.maskFilter = null
             }
             canvas.restore()
 

@@ -150,3 +150,8 @@
   - Stopped `StageTouchRouter` from stealing canvas touches outside the vertical mirror axis line so shapes can be **selected and moved freely** while Mirror Tool is open.
   - Cleared `canvasStage.mirrorGroupId = null` when toggling Mirror OFF (`MirrorAndPaintTools.kt`), added a **"Mirror Selected Shape"** button for any selected `ShapeLayer`, and updated `MainActivityProjectAndShare.kt` to mirror newly inserted shapes without auto-grouping.
 - **Static Verification:** All 14 modified files passed Kotlin delimiter balance checks and import verification.
+
+## Round 86 (v41)
+- Fixed the sole Kotlin compile error reported in `job-logs (3).txt` (`:app:compileDebugKotlin`):
+  - `app/src/main/java/com/tzerone/tzphotoedit/engine/render/ShapeAndVectorRenderer.kt` (lines 370–373): replaced 4 unresolved references to `sc.strokePaint` with `sc.auxPaint` (the existing secondary `Paint` field on `RenderScratch`, matching `ShapeAndVectorRenderer.kt:895–896`).
+- Verified zero other `sc.strokePaint` occurrences across all `.kt` files, zero unresolved `sc.<member>` references against `RenderScratch.kt` across all v40-edited files, and balanced delimiters in `ShapeAndVectorRenderer.kt`.
