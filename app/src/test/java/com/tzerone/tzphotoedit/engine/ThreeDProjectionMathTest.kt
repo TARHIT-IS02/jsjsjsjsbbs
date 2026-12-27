@@ -37,19 +37,50 @@ class ThreeDProjectionMathTest {
     fun reflectionGradientProfile_reversesDirectionCleanly() {
         val normal = ThreeDProjectionMath.computeReflectionGradientProfile(
             opacityPct = 80,
+            gradientPct = 99,
+            reverse = false
+        )
+        assertEquals(0.80f, normal.alphas.first(), 0.001f)
+        assertEquals(0.00f, normal.alphas.last(), 0.001f)
+        assertEquals(normal.positions.size, normal.alphas.size)
+        for (i in 1 until normal.positions.size) {
+            assertTrue(normal.positions[i] > normal.positions[i - 1])
+        }
+
+        val reversed = ThreeDProjectionMath.computeReflectionGradientProfile(
+            opacityPct = 80,
+            gradientPct = 99,
+            reverse = true
+        )
+        assertEquals(0.00f, reversed.alphas.first(), 0.001f)
+        assertEquals(0.80f, reversed.alphas.last(), 0.001f)
+        assertEquals(reversed.positions.size, reversed.alphas.size)
+        for (i in 1 until reversed.positions.size) {
+            assertTrue(reversed.positions[i] > reversed.positions[i - 1])
+        }
+    }
+
+    @Test
+    fun reflectionGradientProfile_full100IsCompletelySolid() {
+        val normal = ThreeDProjectionMath.computeReflectionGradientProfile(
+            opacityPct = 80,
             gradientPct = 100,
             reverse = false
         )
-        assertEquals(0.80f, normal.alphas[0], 0.001f)
-        assertEquals(0.00f, normal.alphas[2], 0.001f)
+        assertEquals(2, normal.positions.size)
+        assertEquals(2, normal.alphas.size)
+        assertEquals(0.80f, normal.alphas.first(), 0.001f)
+        assertEquals(0.80f, normal.alphas.last(), 0.001f)
 
         val reversed = ThreeDProjectionMath.computeReflectionGradientProfile(
             opacityPct = 80,
             gradientPct = 100,
             reverse = true
         )
-        assertEquals(0.00f, reversed.alphas[0], 0.001f)
-        assertEquals(0.80f, reversed.alphas[2], 0.001f)
+        assertEquals(2, reversed.positions.size)
+        assertEquals(2, reversed.alphas.size)
+        assertEquals(0.80f, reversed.alphas.first(), 0.001f)
+        assertEquals(0.80f, reversed.alphas.last(), 0.001f)
     }
 
     @Test

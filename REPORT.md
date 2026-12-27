@@ -155,3 +155,8 @@
 - Fixed the sole Kotlin compile error reported in `job-logs (3).txt` (`:app:compileDebugKotlin`):
   - `app/src/main/java/com/tzerone/tzphotoedit/engine/render/ShapeAndVectorRenderer.kt` (lines 370–373): replaced 4 unresolved references to `sc.strokePaint` with `sc.auxPaint` (the existing secondary `Paint` field on `RenderScratch`, matching `ShapeAndVectorRenderer.kt:895–896`).
 - Verified zero other `sc.strokePaint` occurrences across all `.kt` files, zero unresolved `sc.<member>` references against `RenderScratch.kt` across all v40-edited files, and balanced delimiters in `ShapeAndVectorRenderer.kt`.
+
+## Round 87 (v42)
+- Fixed the sole unit test failure reported in `job-logs (4).txt` (`:app:testDebugUnitTest`, 257/258 passed):
+  - `app/src/test/java/com/tzerone/tzphotoedit/engine/ThreeDProjectionMathTest.kt`: updated `reflectionGradientProfile_reversesDirectionCleanly` to test the fading range (`gradientPct = 99`) using `.first()` / `.last()` and monotonic position assertions, and added `reflectionGradientProfile_full100IsCompletelySolid` to verify the v40 requirement that `gradientPct = 100` produces a completely solid 2-stop reflection (`[op, op]`) with zero fade.
+- Confirmed `:app:compileDebugKotlin`, `:app:compileDebugJavaWithJavac`, and `:app:compileDebugUnitTestKotlin` all passed in `job-logs (4).txt`, and verified all 4 production callers of `computeReflectionGradientProfile` handle variable stop counts safely.
